@@ -1,17 +1,9 @@
 'use client'
 
 import * as React from 'react'
-import { Moon, Sun, Palette, Check, Monitor } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '@/hooks/use-theme'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { THEME_CONFIG } from '@libs/ui/themes'
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -29,93 +21,3 @@ export function ThemeToggle() {
     </Button>
   )
 }
-
-export function ColorSchemeToggle() {
-  const { colorScheme, setColorScheme } = useTheme()
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-9 px-3">
-          <Palette className="mr-2 h-4 w-4" />
-          <span className="hidden sm:inline">
-            {THEME_CONFIG[colorScheme]?.name || 'Unknown'}
-          </span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        {Object.entries(THEME_CONFIG).map(([key, config]) => (
-          <DropdownMenuItem
-            key={key}
-            onClick={() => setColorScheme(key as any)}
-          >
-            <div 
-              className="mr-2 h-4 w-4 rounded-full" 
-              style={{ backgroundColor: config.color }}
-            />
-            <span>{config.name}</span>
-            {colorScheme === key && (
-              <Check className="ml-auto h-4 w-4" />
-            )}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
-
-// Combined theme selector that includes both theme and color scheme
-export function ThemeSelector() {
-  const { theme, colorScheme, setTheme, setColorScheme } = useTheme()
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-9 px-3">
-          <Palette className="mr-2 h-4 w-4" />
-          <span className="hidden sm:inline">Theme</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <div className="px-2 py-1.5 text-sm font-semibold text-foreground">
-          Appearance
-        </div>
-        <DropdownMenuSeparator />
-        
-        <DropdownMenuItem 
-          onClick={() => setTheme('light')}
-        >
-          <Sun className="mr-2 h-4 w-4" />
-          <span>Light</span>
-          {theme === 'light' && <Check className="ml-auto h-4 w-4" />}
-        </DropdownMenuItem>
-        <DropdownMenuItem 
-          onClick={() => setTheme('dark')}
-        >
-          <Moon className="mr-2 h-4 w-4" />
-          <span>Dark</span>
-          {theme === 'dark' && <Check className="ml-auto h-4 w-4" />}
-        </DropdownMenuItem>
-        
-        <DropdownMenuSeparator />
-        <div className="px-2 py-1.5 text-sm font-semibold text-foreground">
-          Color Scheme
-        </div>
-        
-        {Object.entries(THEME_CONFIG).map(([key, config]) => (
-          <DropdownMenuItem 
-            key={key}
-            onClick={() => setColorScheme(key as keyof typeof THEME_CONFIG)}
-          >
-            <div 
-              className="mr-2 h-4 w-4 rounded-full" 
-              style={{ backgroundColor: config.color }}
-            ></div>
-            <span>{config.name}</span>
-            {colorScheme === key && <Check className="ml-auto h-4 w-4" />}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-} 

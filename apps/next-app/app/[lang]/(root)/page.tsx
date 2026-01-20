@@ -1,19 +1,19 @@
 "use client"
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { ImageUploader } from '@/components/ImageUploader';
 import { ToneSelector } from '@/components/ToneSelector';
-import { CaptionCard } from '@/components/CaptionCard';
-import { ToneType, GeneratedCaption } from '@/types/instagen';
+import { ToneType } from '@/types/instagen';
 import { generateCaptionsAction } from '@/app/actions/instagen';
 import { toast } from 'sonner';
 
 export default function Home() {
+  const router = useRouter();
   const [image, setImage] = useState<string | null>(null);
   const [description, setDescription] = useState('');
   const [tone, setTone] = useState<ToneType>(ToneType.CASUAL);
   const [isLoading, setIsLoading] = useState(false);
-  const [results, setResults] = useState<GeneratedCaption[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const handleGenerate = async () => {
@@ -21,12 +21,13 @@ export default function Home() {
 
     setIsLoading(true);
     setError(null);
-    setResults(null);
 
     try {
       const response = await generateCaptionsAction(image, tone, description);
       if (response.success && response.data) {
-        setResults(response.data);
+        sessionStorage.setItem('instagen_results', JSON.stringify(response.data));
+        sessionStorage.setItem('instagen_image', image);
+        router.push('/result');
         toast.success('Captions generated!');
       } else {
         throw new Error(response.error || 'Failed to generate captions');
@@ -42,7 +43,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-pink-50 pb-20 pt-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
             Viral Captions in <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-violet-500">Seconds</span>
@@ -52,9 +53,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Left Column: Input */}
-          <div className="lg:col-span-5 space-y-8">
+        <div className="max-w-2xl mx-auto space-y-8">
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                 <span className="flex items-center justify-center w-6 h-6 rounded-full bg-pink-100 text-pink-600 text-xs font-bold mr-2">1</span>
@@ -129,59 +128,6 @@ export default function Home() {
                  {error}
               </div>
             )}
-          </div>
-
-          {/* Right Column: Results */}
-          <div className="lg:col-span-7">
-             <div className="h-full">
-              {results ? (
-                <div className="space-y-6 animate-fade-in-up">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-2xl font-bold text-gray-900">Your Captions</h2>
-                    <span className="text-sm text-gray-500">{results.length} results generated</span>
-                  </div>
-                  <div className="grid gap-6">
-                    {results.map((caption, idx) => (
-                      <CaptionCard key={idx} caption={caption} index={idx} />
-                    ))}
-                  </div>
-                  
-                  <div className="mt-8 p-6 bg-indigo-50 rounded-2xl border border-indigo-100 text-center">
-                    <p className="text-indigo-900 font-medium mb-2">Want different results?</p>
-                    <button 
-                      onClick={handleGenerate}
-                      className="text-indigo-600 font-semibold hover:text-indigo-800 underline decoration-2 underline-offset-2"
-                    >
-                      Regenerate with same settings
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="h-full min-h-[400px] flex flex-col items-center justify-center text-center p-8 bg-white/50 border border-dashed border-gray-300 rounded-3xl">
-                  {!isLoading ? (
-                    <>
-                      <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-6">
-                        <span className="text-3xl">📸</span>
-                      </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">Ready to Create?</h3>
-                      <p className="text-gray-500 max-w-sm mx-auto">
-                        Upload an image on the left and select your preferred tone to generate engaging captions.
-                      </p>
-                    </>
-                  ) : (
-                    <div className="text-center">
-                      <div className="w-20 h-20 mx-auto relative mb-6">
-                        <div className="absolute inset-0 border-4 border-gray-200 rounded-full"></div>
-                        <div className="absolute inset-0 border-4 border-pink-500 rounded-full border-t-transparent animate-spin"></div>
-                      </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">Analyzing Image...</h3>
-                      <p className="text-gray-500">Detecting objects, mood, and style.</p>
-                    </div>
-                  )}
-                </div>
-              )}
-             </div>
-          </div>
         </div>
       </div>
     </div>

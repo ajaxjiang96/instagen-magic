@@ -31,7 +31,7 @@ import { Check, Globe, ChevronDown, Bot, Crown, Upload, ImageIcon } from "lucide
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { type SupportedLocale, locales } from "@libs/i18n";
 import { useTranslation } from "@/hooks/use-translation";
-import { ThemeToggle, ColorSchemeToggle } from "@/components/theme-toggle";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 interface HeaderProps {
   className?: string;
@@ -88,9 +88,6 @@ export default function Header({ className }: HeaderProps) {
           <div className="hidden md:flex items-center space-x-4">
             {/* Dark Mode Toggle */}
             <ThemeToggle />
-            
-            {/* Color Scheme Selector */}
-            <ColorSchemeToggle />
 
             {/* Language Selector */}
             <DropdownMenu>
@@ -175,18 +172,11 @@ export default function Header({ className }: HeaderProps) {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <>
-                <Link href={`/${currentLocale}/signin`}>
-                  <Button variant="ghost" className="text-sm font-medium">
-                    {t.header.auth.signIn}
-                  </Button>
-                </Link>
-                <Link href={`/${currentLocale}/signup`}>
-                  <Button variant="default" className="text-sm font-medium rounded-full">
-                    {t.header.auth.getStarted}
-                  </Button>
-                </Link>
-              </>
+              <Link href={`/${currentLocale}/signin`}>
+                <Button variant="ghost" className="text-sm font-medium">
+                  {t.header.auth.signIn}
+                </Button>
+              </Link>
             )}
           </div>
 
@@ -223,7 +213,6 @@ export default function Header({ className }: HeaderProps) {
                 <span className="text-sm font-medium text-foreground">{t.header.mobile.themeSettings}</span>
                 <div className="flex items-center space-x-2">
                   <ThemeToggle />
-                  <ColorSchemeToggle />
                 </div>
               </div>
               <div className="px-3 py-2">
@@ -291,11 +280,6 @@ export default function Header({ className }: HeaderProps) {
                     {t.header.auth.signIn}
                   </Button>
                 </Link>
-                <Link href={`/${currentLocale}/signup`} className="w-1/2">
-                  <Button variant="default" className="w-full text-sm font-medium rounded-full">
-                    {t.header.auth.getStarted}
-                  </Button>
-                </Link>
               </div>
             )}
           </div>
@@ -303,4 +287,4 @@ export default function Header({ className }: HeaderProps) {
       )}
     </header>
   );
-} 
+}
