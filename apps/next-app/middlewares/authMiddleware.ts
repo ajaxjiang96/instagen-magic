@@ -13,8 +13,8 @@ interface ProtectedRouteConfig {
   type: 'page' | 'api';
   // Permission required for access
   requiresAuth?: boolean; // Explicit authentication requirement
-  requiredPermission?: { 
-    action: Action; 
+  requiredPermission?: {
+    action: Action;
     subject: Subject; // Subject must be from the Subject enum
   };
   requiresSubscription?: boolean; // New field to indicate if route requires subscription
@@ -25,7 +25,7 @@ interface ProtectedRouteConfig {
 // --- Configuration for Protected Routes ---
 // TODO: Adjust Subject values based on your @libs/permissions definitions.
 const protectedRoutes: ProtectedRouteConfig[] = [
-  // Auth routes - redirect logged-in users to dashboard
+  // Auth routes - redirect logged-in users to home
   {
     pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/signin$`),
     type: 'page',
@@ -50,154 +50,9 @@ const protectedRoutes: ProtectedRouteConfig[] = [
     requiresAuth: false,
     isAuthRoute: true
   },
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/cellphone$`),
-    type: 'page',
-    requiresAuth: false,
-    isAuthRoute: true
-  },
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/wechat$`),
-    type: 'page',
-    requiresAuth: false,
-    isAuthRoute: true
-  },
   
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/admin(\\/.*)?$`), 
-    type: 'page',
-    requiresAuth: true,
-    requiredPermission: { action: Action.MANAGE, subject: Subject.ALL } 
-  },
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/settings(\\/.*)?$`), 
-    type: 'page',
-    requiresAuth: true
-  },
-  // {
-  //   pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/ai(\\/.*)?$`), 
-  //   type: 'page',
-  //   requiresAuth: true
-  // },
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/dashboard(\\/.*)?$`), 
-    type: 'page',
-    requiresAuth: true
-  },
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/upload(\\/.*)?$`), 
-    type: 'page',
-    requiresAuth: true
-  },
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/premium-features(\\/.*)?$`), 
-    type: 'page',
-    requiresAuth: true,
-    requiresSubscription: true // 高级功能区域
-  },
-  
-  // Pricing page - accessible to all users
-  // Note: Removed redirectIfSubscribed because users with subscriptions
-  // may still want to purchase credits
-  // {
-  //   pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/pricing$`),
-  //   type: 'page',
-  //   requiresAuth: false,
-  // },
-  
-  // Payment pages - require authentication
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/payment-success$`),
-    type: 'page',
-    requiresAuth: true
-  },
-  {
-    pattern: new RegExp(`^\\/(${i18n.locales.join('|')})\\/payment-cancel$`),
-    type: 'page',
-    requiresAuth: true
-  },
-  {
-    pattern: new RegExp('^/api/users(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true,
-    requiredPermission: { action: Action.MANAGE, subject: Subject.ALL }
-  },
-  {
-    pattern: new RegExp('^/api/admin/subscriptions(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true,
-    requiredPermission: { action: Action.MANAGE, subject: Subject.ALL }
-  },
-  {
-    pattern: new RegExp('^/api/admin/orders(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true,
-    requiredPermission: { action: Action.MANAGE, subject: Subject.ALL }
-  },
-  {
-    pattern: new RegExp('^/api/admin/credits(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true,
-    requiredPermission: { action: Action.MANAGE, subject: Subject.ALL }
-  },
-  {
-    pattern: new RegExp('^/api/premium(\\/.*)?$'), 
-    type: 'api',
-    requiresAuth: true,
-    requiresSubscription: true
-  },
-  {
-    pattern: new RegExp('^/api/subscription(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true // 订阅相关API都需要登录状态
-  },
-  {
-    pattern: new RegExp('^/api/orders(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true // 订单相关API需要登录状态
-  },
-  {
-    pattern: new RegExp('^/api/payment/initiate(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true
-  },
-  {
-    pattern: new RegExp('^/api/payment/query(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true
-  },
-  {
-    pattern: new RegExp('^/api/payment/verify(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true
-  },
-  {
-    pattern: new RegExp('^/api/chat(\\/.*)?$'), 
-    type: 'api',
-    requiresAuth: true
-    // Credit/subscription check is handled in the API route itself
-    // to support both credit-based and subscription-based access
-  },
-  {
-    pattern: new RegExp('^/api/image-generate(\\/.*)?$'), 
-    type: 'api',
-    requiresAuth: true
-    // Credit check is handled in the API route itself
-    // to check balance before generation
-  },
-  {
-    pattern: new RegExp('^/api/protected(\\/.*)?$'), 
-    type: 'api',
-    requiresAuth: true
-    // TODO: Replace Subject.PROTECTED_RESOURCE with a valid Subject
-    // requiredPermission: { action: Action.READ, subject: Subject.PROTECTED_RESOURCE } // Requires definition
-  },
-  // Upload API - require authentication
-  {
-    pattern: new RegExp('^/api/upload(\\/.*)?$'),
-    type: 'api',
-    requiresAuth: true
-  },
+  // Note: Most other routes (dashboard, admin, etc.) have been removed.
+  // Add new protected routes here as needed for your application.
 ];
 // ----------------------------------------
 
@@ -210,7 +65,7 @@ export async function authMiddleware(request: NextRequest): Promise<NextResponse
     return undefined; 
   }
 
-  // Handle auth routes: redirect logged-in users to dashboard
+  // Handle auth routes: redirect logged-in users to home
   if (matchedRoute.isAuthRoute) {
     console.log(`🔐 Auth route detected: ${pathname}`);
     
@@ -220,10 +75,10 @@ export async function authMiddleware(request: NextRequest): Promise<NextResponse
     });
 
     if (session && session.user) {
-      console.log(`↩️ User already authenticated, redirecting from ${pathname} to dashboard`);
+      console.log(`↩️ User already authenticated, redirecting from ${pathname} to home`);
       const currentLocale = pathname.split('/')[1]; 
-      const dashboardUrl = new URL(`/${currentLocale}/dashboard`, request.url);
-      return NextResponse.redirect(dashboardUrl);
+      const homeUrl = new URL(`/${currentLocale}`, request.url);
+      return NextResponse.redirect(homeUrl);
     }
     
     console.log(`✅ Guest user accessing auth route: ${pathname}`);
@@ -256,31 +111,15 @@ export async function authMiddleware(request: NextRequest): Promise<NextResponse
     console.log('hasSubscription', hasSubscription);
     
     if (!hasSubscription) {
+      // Since pricing page is removed, redirect to home or show error
       console.log(`Subscription check failed for: ${pathname}, User: ${session!.user?.id}`);
-      if (matchedRoute.type === 'page') {
-        const currentLocale = pathname.split('/')[1];
-        const pricingUrl = new URL(`/${currentLocale}/pricing`, request.url);
-        return NextResponse.redirect(pricingUrl);
-      } else if (matchedRoute.type === 'api') {
-        return new NextResponse('Subscription required', { status: 402 });
-      }
+       return new NextResponse('Subscription required', { status: 402 });
     }
   }
 
   // --- 2.5. Redirect If Subscribed Check (e.g., pricing page) ---
   if (matchedRoute.redirectIfSubscribed && session) {
-    console.log(`Checking if subscribed user should be redirected from: ${pathname}, User: ${session.user?.id}`);
-    const hasSubscription = await hasValidSubscription(session.user?.id!);
-    console.log('hasSubscription for redirect check', hasSubscription);
-    
-    if (hasSubscription) {
-      console.log(`User is subscribed, redirecting from ${pathname} to dashboard`);
-      const currentLocale = pathname.split('/')[1];
-      const dashboardUrl = new URL(`/${currentLocale}/dashboard`, request.url);
-      return NextResponse.redirect(dashboardUrl);
-    }
-    
-    console.log(`User is not subscribed, allowing access to: ${pathname}`);
+      // Logic removed as pricing page is gone
   }
 
   // --- 3. Authorization Check (Ability-Based) ---
@@ -329,60 +168,3 @@ export async function authMiddleware(request: NextRequest): Promise<NextResponse
 
   return undefined; 
 }
-
-// --- Two-Layer Authorization Concept ---
-// The authMiddleware handles the FIRST layer of authorization:
-// 1. Authentication: Is the user logged in?
-// 2. General Permissions: Does the user's role/abilities generally allow
-//    them to perform the requested action (e.g., 'delete') on the requested 
-//    resource type (e.g., 'Article')?
-//    Example check in middleware: can(user, Action.DELETE, Subject.ARTICLE)
-
-// The SECOND layer of authorization (instance-specific checks) 
-// MUST happen later, within the specific API route handler or getServerSideProps function.
-// This is because middleware doesn't typically have the specific resource instance (e.g., the actual article data).
-
-// Example Pseudo-code for an API Route Handler (e.g., /api/articles/[id].ts):
-/*
-import { can, Action, Subject } from "@libs/permissions";
-import { auth } from "@libs/auth";
-import { db } from "@libs/db"; // Your database client
-import { NextApiRequest, NextApiResponse } from 'next';
-
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method === 'DELETE') {
-    // 1. Get session (already passed middleware auth check if required)
-    const session = await auth.api.getSession({ req }); // Or however you get session in API routes
-    if (!session || !session.user) {
-        return res.status(401).json({ message: "Unauthorized" });
-    }
-    const user = session.user; // Ensure this user object matches AppUser or map it
-
-    // 2. Get the specific resource ID
-    const articleId = req.query.id as string;
-
-    // 3. Fetch the resource instance from the database
-    const article = await db.article.findUnique({ where: { id: articleId } });
-    if (!article) {
-        return res.status(404).json({ message: "Article not found" });
-    }
-
-    // 4. Perform the INSTANCE-SPECIFIC permission check
-    //    The 'can' function here might check if user.id === article.authorId internally
-    //    based on the rules defined for (Action.DELETE, Subject.ARTICLE).
-    const hasPermission = can(user, Action.DELETE, article); // Pass the actual article object
-
-    if (!hasPermission) {
-      return res.status(403).json({ message: "Forbidden: You cannot delete this article" });
-    }
-
-    // 5. Proceed with the operation (deletion)
-    await db.article.delete({ where: { id: articleId } });
-    return res.status(200).json({ message: "Article deleted" });
-
-  } else {
-    res.setHeader('Allow', ['DELETE']);
-    res.status(405).end(`Method ${req.method} Not Allowed`);
-  }
-}
-*/ 
