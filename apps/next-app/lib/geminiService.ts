@@ -25,7 +25,7 @@ const CAPTION_SCHEMA: Schema = {
         type: Type.ARRAY,
         items: { type: Type.STRING },
         description:
-          "A list of 15-20 relevant hashtags, mixing popular and niche tags.",
+          "A list of relevant hashtags, strictly limited to a maximum of 5 tags.",
       },
       vibe: {
         type: Type.STRING,
