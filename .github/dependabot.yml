@@ -1,0 +1,108 @@
+version: 2
+updates:
+  # Root package.json
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "ajaxjiang96"
+    labels:
+      - "dependencies"
+      - "javascript"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    # pnpm 支持配置
+    versioning-strategy: auto
+    # 允许所有类型的依赖更新
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
+    # 分组依赖更新以减少 PR 数量
+    groups:
+      next-js:
+        patterns:
+          - "next"
+          - "@next/*"
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+      drizzle:
+        patterns:
+          - "drizzle-orm"
+          - "drizzle-kit"
+      ai-sdk:
+        patterns:
+          - "@ai-sdk/*"
+          - "ai"
+      dev-dependencies:
+        dependency-type: "development"
+        patterns:
+          - "@types/*"
+          - "typescript"
+          - "turbo"
+          - "vitest"
+          - "@vitest/*"
+    # 忽略一些已知有问题的依赖
+    ignore:
+      # 如果有特定版本导致问题，可以在这里忽略
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+
+  # Apps/next-app
+  - package-ecosystem: "npm"
+    directory: "/apps/next-app"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "javascript"
+      - "next-app"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    versioning-strategy: auto
+    groups:
+      next-app-deps:
+        patterns:
+          - "*"
+
+  # Apps/docs-app
+  - package-ecosystem: "npm"
+    directory: "/apps/docs-app"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "javascript"
+      - "docs-app"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    versioning-strategy: auto
+    groups:
+      docs-app-deps:
+        patterns:
+          - "*"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
