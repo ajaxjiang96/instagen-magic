@@ -66,7 +66,7 @@
     "chalk": "5.4.1",
     "creem": "0.4.0",
     "dotenv": "^16.4.7",
-    "drizzle-orm": "^0.40.1",
+    "drizzle-orm": "^0.45.2",
     "formidable": "1.2.6",
     "handlebars": "4.7.8",
     "mjml": "4.15.3",
